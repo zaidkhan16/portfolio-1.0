@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= GLOBAL ================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply overflow-x-hidden transition-colors duration-300;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Light & Dark base */
+body {
+  @apply bg-white text-black;
+}
+
+.dark body {
+  @apply bg-[#0A0F1E] text-white;
+}
+
+/* Better font rendering */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================= RESPONSIVE TYPOGRAPHY ================= */
+
+/* Headings scale naturally */
+h1 {
+  @apply text-4xl sm:text-5xl md:text-6xl font-black;
+}
+
+h2 {
+  @apply text-3xl sm:text-4xl md:text-5xl font-bold;
+}
+
+p {
+  @apply text-base sm:text-lg;
+}
+
+/* ================= REUSABLE COMPONENTS ================= */
+
+/* ---------- Glass Card ---------- */
+.glass-card {
+  @apply rounded-2xl p-5 sm:p-6
+         transition-all duration-300 ease-out border;
+}
+
+/* Light mode */
+.glass-card {
+  @apply bg-black/5 border-black/10;
+}
+
+/* Dark mode */
+.dark .glass-card {
+  @apply bg-white/5 border-white/10;
+}
+
+/* Hover only on non-touch devices */
+@media (hover: hover) {
+  .glass-card:hover {
+    @apply scale-[1.03];
+    border-color: rgb(34 211 238 / 0.5);
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary,
+.btn-outline {
+  @apply inline-flex items-center justify-center
+         font-semibold rounded-xl
+         transition-all duration-300 ease-out
+         text-sm sm:text-base;
+}
+
+/* Primary */
+.btn-primary {
+  @apply px-5 sm:px-6 py-3;
+  background-color: rgb(34 211 238);
+  color: black;
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    background-color: rgb(103 232 249);
+    transform: scale(1.05);
+  }
+}
+
+/* Outline */
+.btn-outline {
+  @apply px-5 sm:px-6 py-3;
+  border: 1px solid rgb(34 211 238);
+  color: rgb(34 211 238);
+}
+
+@media (hover: hover) {
+  .btn-outline:hover {
+    background-color: rgb(34 211 238);
+    color: black;
+  }
+}
+
+/* ================= SECTIONS ================= */
+
+/* Consistent responsive padding */
+.section {
+  @apply px-5 sm:px-8 md:px-16
+         py-20 sm:py-24 md:py-28;
+}
+
+/* Section title */
+.section-title {
+  @apply text-3xl sm:text-4xl md:text-5xl
+         font-bold tracking-tight
+         mb-12 text-center;
+}
+
+/* Accent */
+.highlight {
+  color: rgb(34 211 238);
+}
+
+/* ================= EXPERIENCE TABLE ================= */
+
+/* Outer wrapper centers content */
+.experience-wrapper {
+  @apply w-full flex justify-center px-4 sm:px-6;
+}
+
+/* Table container */
+.experience-table {
+  @apply w-full max-w-6xl
+         rounded-3xl overflow-hidden
+         border backdrop-blur-xl;
+}
+
+/* Light & dark */
+.experience-table {
+  @apply bg-black/40 border-white/10;
+}
+
+.dark .experience-table {
+  @apply bg-black/40 border-white/10;
+}
+
+/* Row base */
+.experience-row {
+  @apply relative grid
+         px-6 sm:px-8 md:px-10
+         py-5 sm:py-6
+         border-b border-white/10
+         transition-all duration-300;
+}
+
+/* Desktop grid */
+@media (min-width: 768px) {
+  .experience-row {
+    grid-template-columns: 180px 1fr 1.4fr;
+    align-items: center;
+  }
+}
+
+/* Tablet tweak */
+@media (min-width: 640px) and (max-width: 767px) {
+  .experience-row {
+    grid-template-columns: 1fr 2fr;
+    row-gap: 0.5rem;
+  }
+}
+
+/* Mobile stack */
+@media (max-width: 639px) {
+  .experience-row {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+/* Hover highlight only on pointer devices */
+@media (hover: hover) {
+  .experience-row:hover {
+    background-color: rgb(34 211 238 / 0.05);
+  }
+}
+
+/* ================= SAFETY ================= */
+
+/* Prevent animation overflow on small devices */
+img,
+motion-div {
+  max-width: 100%;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}
