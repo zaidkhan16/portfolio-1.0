@@ -83,8 +83,9 @@ const Projects = () => {
               relative group overflow-hidden
               rounded-3xl p-6 md:p-8
               backdrop-blur-xl
-              border border-white/10
               transition-all duration-300
+                    bg-white dark:bg-black/30
+            border border-black/10 dark:border-white/10
               ${
                 p.featured
                   ? "bg-gradient-to-br from-cyan-400/10 to-transparent border-cyan-400/40"

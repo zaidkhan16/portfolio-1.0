@@ -9,13 +9,10 @@ const facts = [
 
 const About = () => {
   return (
-    // Added responsive padding (px-6) and vertical spacing (py-20)
     <section
       id="about"
       className="relative section overflow-hidden px-6 py-20 md:py-32"
     >
-      {/* ===== Decorative background shapes ===== */}
-      {/* Reduced sizes for mobile (w-64) and scaled up for desktop (md:w-[420px]) */}
       <motion.div
         className="absolute -top-20 -left-20 w-64 h-64 md:w-[420px] md:h-[420px]
                    bg-cyan-400/20 rounded-full blur-3xl -z-10"
@@ -31,11 +28,10 @@ const About = () => {
       />
 
       {/* ===== Content Grid ===== */}
-      {/* Changed gap-16 to gap-10 for mobile, scaling up on md screens */}
       <div className="relative max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
         {/* ===== LEFT: BIG STATEMENT ===== */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }} // Changed x to y for smoother mobile entrance
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
@@ -44,8 +40,6 @@ const About = () => {
           <p className="text-gray-400 tracking-widest mb-3 text-sm md:text-base">
             … / About Me …
           </p>
-
-          {/* Adjusted text sizes: 3xl for mobile, 5xl for desktop */}
           <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-6">
             I build things for the web —
             <br className="hidden md:block" />
@@ -69,9 +63,10 @@ const About = () => {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="
             relative rounded-3xl p-6 md:p-10
-            bg-white/5 dark:bg-black/20
-            border border-white/10
+            bg-white dark:bg-black/30
+            border border-black/10 dark:border-white/10
             backdrop-blur-xl
+            shadow-sm dark:shadow-none
           "
         >
           {/* Accent line */}

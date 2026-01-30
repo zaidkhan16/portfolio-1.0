@@ -210,7 +210,7 @@ const Contact = () => {
         >
           <p>
             Built with <span className="highlight">React</span> & ☕ by{" "}
-            <span className="highlight">Zaid</span>
+            <span className="highlight">Zaidkhan</span>
           </p>
 
           <p className="mt-2 flex justify-center items-center gap-2">

@@ -56,7 +56,8 @@ const Experience = () => {
               items-start md:items-center
               px-6 md:px-12
               py-8 md:py-6
-              border-b border-white/10
+      bg-white dark:bg-black/30
+            border border-black/10 dark:border-white/10
               hover:bg-cyan-400/10 md:hover:bg-white
               md:hover:text-black
               transition-all duration-300
@@ -85,10 +86,10 @@ const Experience = () => {
             </div>
 
             {/* ===== ROLE COLUMN ===== */}
-            <div className="text-left md:text-right text-sm pl-4 md:pl-0">
+            <div className="text-left md:text-right text-sm pl-4 md:pl-0 ">
               <span className="font-medium block md:inline">{exp.role}</span>
               <span className="hidden md:inline text-gray-500"> | </span>
-              <span className="text-gray-400 md:text-inherit block md:inline mt-1 md:mt-0 italic md:not-italic">
+              <span className="text-gray-400 md:text-inherit block md:inline mt-1 md:mt-0 italic md:not-italic ">
                 {exp.stack}
               </span>
             </div>
