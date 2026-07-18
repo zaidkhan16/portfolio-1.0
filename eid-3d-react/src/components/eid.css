@@ -1,0 +1,125 @@
+/* RESET */
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at center, #0a0f2c, #1a1f4c, #2b1a4c);
+}
+
+/* CENTER PERFECTLY */
+.container {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* CARD */
+.card {
+  width: 350px;
+  padding: 35px 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+/* MOON */
+.moon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 40px white;
+  position: relative;
+}
+
+.moon::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 25px;
+  width: 80px;
+  height: 80px;
+  background: #1a1f4c;
+  border-radius: 50%;
+}
+
+/* TITLE */
+h1 {
+  font-size: 32px;
+  margin: 10px 0;
+  color: #ffd700;
+  line-height: 1.2;
+}
+
+h1 span {
+  font-size: 36px;
+  display: block;
+}
+
+/* SUBTITLE */
+h2 {
+  font-weight: 400;
+  font-size: 16px;
+  color: #cfcfff;
+  margin: 10px 0;
+}
+
+/* TEXT */
+p {
+  font-size: 14px;
+  color: #ddd;
+  line-height: 1.6;
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 20px;
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(45deg, #ffd700, #ffb347);
+  color: black;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  box-shadow: 0 0 20px rgba(255,215,0,0.7);
+}
+
+/* 🌟 FALLING STARS */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 12px;
+  background: linear-gradient(180deg, #fff, #ffd700);
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(30px);
+    opacity: 0;
+  }
+}
+
+/* OPTIONAL GLOW */
+.glow-bg {
+  background: radial-gradient(circle at center, #1a1f4c, #0a0f2c);
+}
