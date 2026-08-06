@@ -1,122 +1,170 @@
 import { motion } from "framer-motion";
+import { FiCheckCircle, FiCode, FiZap, FiServer, FiDatabase, FiCpu, FiShield, FiSliders } from "react-icons/fi";
+import { playClickSound } from "../utils/sound";
 
-const facts = [
-  "Turns coffee ☕ into production-ready code",
-  "Loves clean UI more than dark mode debates",
-  "Optimizes backend logic for fun (yes, really)",
-  "Deploys… then refreshes 5 times just to be sure",
+const stats = [
+  { number: "2 +", label: "Years Engineering Experience", icon: FiZap, color: "text-cyan-600 dark:text-cyan-400" },
+  { number: "4+", label: "Live Full Stack Applications", icon: FiCode, color: "text-sky-600 dark:text-sky-400" },
+  { number: "100%", label: "Client & Production Satisfaction", icon: FiCheckCircle, color: "text-emerald-600 dark:text-emerald-400" },
+];
+
+const principles = [
+  "Writing clean, maintainable modular code",
+  "Optimizing MongoDB database query speed",
+  "Designing high-responsiveness 60fps React UIs",
+  "Deploying reliable cloud & backend microservices",
 ];
 
 const About = () => {
   return (
-    <section
-      id="about"
-      className="relative section overflow-hidden px-6 py-20 md:py-32"
-    >
-      <motion.div
-        className="absolute -top-20 -left-20 w-64 h-64 md:w-[420px] md:h-[420px]
-                   bg-cyan-400/20 rounded-full blur-3xl -z-10"
-        animate={{ scale: [1, 1.1, 1] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-      />
+    <section id="about" className="relative px-6 py-32 md:py-44 max-w-7xl mx-auto overflow-hidden">
 
-      <motion.div
-        className="absolute -bottom-20 -right-20 w-64 h-64 md:w-[360px] md:h-[360px]
-                   bg-cyan-400/10 rounded-full blur-3xl -z-10"
-        animate={{ scale: [1, 1.15, 1] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-      />
-
-      {/* ===== Content Grid ===== */}
-      <div className="relative max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
-        {/* ===== LEFT: BIG STATEMENT ===== */}
-        <motion.div
+      {/* Chapter Marker Header */}
+      <div className="text-center max-w-3xl mx-auto mb-20">
+        <motion.p
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-cyan-600 dark:text-cyan-400 font-mono text-xs tracking-[0.3em] uppercase mb-4 font-bold"
+        >
+          01 // THE ARCHITECT
+        </motion.p>
+        <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="text-left"
+          className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-slate-900 dark:text-white"
         >
-          <p className="text-gray-400 tracking-widest mb-3 text-sm md:text-base">
-            … / About Me …
-          </p>
-          <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-6">
-            I build things for the web —
-            <br className="hidden md:block" />
-            <span className="highlight">
-              {" "}
-              and I enjoy every bug along the way.
-            </span>
-          </h2>
+          Engineering solutions with <br />
+          <span className="bg-gradient-to-r from-cyan-600 via-sky-500 to-violet-600 dark:from-cyan-400 dark:via-sky-300 dark:to-violet-400 bg-clip-text text-transparent">
+            clean architecture & precision
+          </span>
+        </motion.h2>
+      </div>
 
-          <p className="text-base md:text-lg text-gray-600 dark:text-gray-300 max-w-md">
-            I’m Zaid, a MERN Stack Developer who cares about performance,
-            usability, and writing code that future-me won’t hate.
-          </p>
-        </motion.div>
+      {/* ===== STORYTELLING CARDS ===== */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
 
-        {/* ===== RIGHT: FUN FACT PANEL ===== */}
+        {/* ================= CARD 1: STORY & COMPETENCY (7 cols) ================= */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="
-            relative rounded-3xl p-6 md:p-10
-            bg-white dark:bg-black/30
-            border border-black/10 dark:border-white/10
-            backdrop-blur-xl
-            shadow-sm dark:shadow-none
-          "
+          transition={{ duration: 0.6 }}
+          className="lg:col-span-7 glass-panel rounded-3xl p-8 sm:p-12 flex flex-col justify-between"
         >
-          {/* Accent line */}
-          <span className="absolute left-0 top-0 h-full w-1 bg-cyan-400 rounded-l-3xl" />
+          <div>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 text-xs font-mono font-bold mb-6">
+              <FiCpu /> Full Stack Engineering Mindset
+            </div>
 
-          <p className="mb-6 text-lg">
-            Some <span className="highlight font-semibold">fun facts</span>{" "}
-            about me:
-          </p>
+            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4 leading-snug">
+              Solving real-world business challenges through modern software.
+            </h3>
 
-          <ul className="space-y-4">
-            {facts.map((fact, i) => (
-              <motion.li
-                key={i}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="flex gap-4 items-start"
-              >
-                <span className="text-cyan-400 text-lg mt-1">▹</span>
-                <span className="text-sm md:text-base text-gray-700 dark:text-gray-300">
-                  {fact}
-                </span>
-              </motion.li>
-            ))}
-          </ul>
+            <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed font-normal mb-6">
+              I’m Zaidkhan Pathan, a dedicated MERN Stack Software Engineer building enterprise systems at <strong className="text-cyan-600 dark:text-cyan-400 font-extrabold">Tryangle Tech</strong>. My core expertise lies in designing modular JavaScript/TypeScript applications, building RESTful microservices, and crafting pixel-perfect, responsive React interfaces.
+            </p>
 
-          {/* Tags */}
-          <div className="mt-8 flex flex-wrap gap-2 md:gap-3">
+            <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
+              From delivering live production client systems like **Innovex Crop** to building full-stack student portals like **Scholar Binder**, I thrive on writing clean code that future-me (and my engineering team) will love.
+            </p>
+          </div>
+
+          <div className="mt-10 pt-6 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-3">
             {[
-              "⚡ MERN Stack",
-              "🎨 UI Focused",
-              "🧠 Problem Solver",
-              "🚀 Performance Driven",
-            ].map((tag, i) => (
-              <motion.span
-                key={i}
-                whileHover={{ scale: 1.05 }}
-                className="
-                  px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm
-                  bg-cyan-400/10 text-cyan-400
-                  border border-cyan-400/30
-                "
-              >
-                {tag}
-              </motion.span>
+              { label: "Frontend Systems", icon: FiCode },
+              { label: "REST APIs & Microservices", icon: FiServer },
+              { label: "Database Architecture", icon: FiDatabase },
+            ].map((tag, idx) => (
+              <div key={idx} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-300 text-xs font-semibold">
+                <tag.icon className="text-cyan-600 dark:text-cyan-400" />
+                <span>{tag.label}</span>
+              </div>
             ))}
           </div>
         </motion.div>
+
+        {/* ================= CARD 2: METRICS COUNTER (5 cols) ================= */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="lg:col-span-5 glass-panel rounded-3xl p-8 sm:p-10 flex flex-col justify-between"
+        >
+          <div className="mb-6">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">Key Metrics</h3>
+            <p className="text-xs text-slate-500 dark:text-gray-400 font-mono">Quantifiable Engineering Highlights</p>
+          </div>
+
+          <div className="space-y-4">
+            {stats.map((st, i) => (
+              <div
+                key={i}
+                onClick={playClickSound}
+                className="p-5 rounded-2xl bg-white/60 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 hover:border-cyan-400/50 transition-all flex items-center gap-4 cursor-pointer shadow-sm"
+              >
+                <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-xl">
+                  <st.icon className={st.color} />
+                </div>
+                <div>
+                  <h4 className="text-2xl font-black text-slate-900 dark:text-white">{st.number}</h4>
+                  <p className="text-xs text-slate-600 dark:text-gray-400 font-semibold">{st.label}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* ================= CARD 3: PRINCIPLES (6 cols) ================= */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="lg:col-span-6 glass-panel rounded-3xl p-8 sm:p-10"
+        >
+          <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+            <FiShield className="text-cyan-600 dark:text-cyan-400" /> Engineering Principles
+          </h3>
+
+          <div className="space-y-4">
+            {principles.map((pr, idx) => (
+              <div key={idx} className="flex items-center gap-3 p-4 rounded-xl bg-white/60 dark:bg-white/[0.04] border border-slate-200 dark:border-white/10 text-sm text-slate-700 dark:text-gray-300 font-medium shadow-sm">
+                <FiCheckCircle className="text-cyan-600 dark:text-cyan-400 text-base flex-shrink-0" />
+                <span>{pr}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* ================= CARD 4: WORK DISCIPLINE (6 cols) ================= */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="lg:col-span-6 glass-panel rounded-3xl p-8 sm:p-10 flex flex-col justify-between"
+        >
+          <div>
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <FiSliders className="text-cyan-600 dark:text-cyan-400" /> Production Standards
+            </h3>
+            <p className="text-slate-700 dark:text-gray-300 text-sm leading-relaxed font-normal mb-6">
+              Adhering to modern software engineering best practices — strict Git branching workflows, semantic modular architecture, asset optimization, and robust error handling.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-200 dark:border-white/10">
+            {["⚡ Modern React", "🔒 JWT Auth", "🍃 MongoDB Aggregate", "☁️ AWS Services"].map((tag, i) => (
+              <span key={i} className="px-3 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </motion.div>
+
       </div>
     </section>
   );

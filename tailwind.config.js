@@ -1,7 +1,18 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+module.exports = {
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        cyan: "#22D3EE",
+      },
+    },
+  },
+  plugins: [],
+};
+module.exports = {
   darkMode: "class",
-  content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
+  content: ["./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
       colors: {
