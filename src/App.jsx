@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
@@ -9,8 +10,15 @@ import Experience from "./components/Experience.jsx";
 import CustomCursor from "./components/CustomCursor.jsx";
 import InteractiveTerminal from "./components/InteractiveTerminal.jsx";
 import TestimonialsAndStats from "./components/TestimonialsAndStats.jsx";
+import ResumeModal from "./components/ResumeModal.jsx";
 
 function App() {
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
+
+  const handleOpenResume = () => {
+    setIsResumeOpen(true);
+  };
+
   return (
     <div className="relative min-h-screen bg-[#f8fafc] dark:bg-[#030712] text-slate-900 dark:text-white selection:bg-cyan-400 selection:text-black font-sans antialiased overflow-x-hidden transition-colors duration-300">
       {/* Subtle Ambient Glow Spheres */}
@@ -20,19 +28,22 @@ function App() {
       {/* Fluid Custom Cursor */}
       <CustomCursor />
 
+      {/* Resume Viewer Modal */}
+      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
+
       {/* Navigation Header */}
-      <Navbar />
+      <Navbar onOpenResume={handleOpenResume} />
 
       {/* Main Content */}
       <main className="relative z-10">
-        <Hero />
+        <Hero onOpenResume={handleOpenResume} />
         <About />
         <InteractiveTerminal />
         <Experience />
         <Skills />
         <Projects />
         <TestimonialsAndStats />
-        <Contact />
+        <Contact onOpenResume={handleOpenResume} />
       </main>
 
       {/* Footer */}

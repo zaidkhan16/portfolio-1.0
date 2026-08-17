@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-scroll";
 import { motion, AnimatePresence } from "framer-motion";
-import { FiMenu, FiX, FiSun, FiMoon, FiSend, FiVolume2, FiVolumeX } from "react-icons/fi";
+import { FiMenu, FiX, FiSun, FiMoon, FiSend, FiVolume2, FiVolumeX, FiFileText } from "react-icons/fi";
 import { playClickSound, playPopSound, setSoundEnabled } from "../utils/sound";
 
 const menuItems = ["home", "about", "experience", "skills", "projects", "contact"];
 
-const Navbar = () => {
+const Navbar = ({ onOpenResume }) => {
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(true);
   const [scrolled, setScrolled] = useState(false);
@@ -128,6 +128,20 @@ const Navbar = () => {
               {dark ? <FiSun size={18} className="text-amber-400" /> : <FiMoon size={18} className="text-cyan-600" />}
             </motion.button>
 
+            {/* Resume / CV Action Button */}
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => {
+                playClickSound();
+                if (onOpenResume) onOpenResume();
+              }}
+              className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-200/80 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-xs hover:border-cyan-500 transition-all cursor-pointer shadow-sm"
+            >
+              <FiFileText className="text-cyan-600 dark:text-cyan-400" size={14} />
+              <span>Resume / CV</span>
+            </motion.button>
+
             {/* Let's Talk CTA */}
             <Link
               to="contact"
@@ -222,6 +236,25 @@ const Navbar = () => {
                       </Link>
                     </motion.div>
                   ))}
+
+                  <motion.div
+                    initial={{ opacity: 0, x: 30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: menuItems.length * 0.08 }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playClickSound();
+                        setOpen(false);
+                        if (onOpenResume) onOpenResume();
+                      }}
+                      className="w-full py-3.5 mt-2 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-base shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <FiFileText size={18} />
+                      <span>View Resume / CV</span>
+                    </button>
+                  </motion.div>
                 </div>
               </div>
 

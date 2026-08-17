@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { FiMail, FiDownload, FiSend, FiCheck, FiMapPin } from "react-icons/fi";
+import { FiMail, FiDownload, FiSend, FiCheck, FiMapPin, FiEye } from "react-icons/fi";
 import { FaLinkedinIn, FaInstagram, FaXTwitter, FaGithub } from "react-icons/fa6";
 import confetti from "canvas-confetti";
 import { playClickSound } from "../utils/sound";
+import resumePdf from "../assets/resume.pdf";
 
-const Contact = () => {
+const Contact = ({ onOpenResume }) => {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
 
@@ -100,17 +101,29 @@ const Contact = () => {
               </div>
 
               {/* Resume CTA */}
-              <a
-                href="/resume.pdf"
-                download="Zaidkhan_Pathan_Resume.pdf"
-                target="_blank"
-                rel="noreferrer"
-                onClick={playClickSound}
-                className="mt-6 w-full py-4 rounded-full bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-black text-sm hover:scale-[1.02] transition-all flex items-center justify-center gap-2 shadow-sm"
-              >
-                <FiDownload className="text-cyan-600 dark:text-cyan-400" />
-                <span className="text-slate-900 dark:text-white font-black">Download Resume</span>
-              </a>
+              <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playClickSound();
+                    if (onOpenResume) onOpenResume();
+                  }}
+                  className="flex-1 py-3.5 rounded-full bg-slate-900 dark:bg-slate-800 text-white font-black text-sm hover:bg-slate-800 dark:hover:bg-slate-700 transition-all flex items-center justify-center gap-2 shadow-sm border border-slate-700/50 cursor-pointer"
+                >
+                  <FiEye className="text-cyan-400 text-base" />
+                  <span>View Resume</span>
+                </button>
+
+                <a
+                  href={resumePdf}
+                  download="Zaidkhan_Pathan_Resume.pdf"
+                  onClick={playClickSound}
+                  className="flex-1 py-3.5 rounded-full bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-black text-sm hover:scale-[1.02] transition-all flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <FiDownload className="text-cyan-600 dark:text-cyan-400" />
+                  <span className="text-slate-900 dark:text-white font-black">Download</span>
+                </a>
+              </div>
             </div>
 
             {/* Social Icons Strip */}

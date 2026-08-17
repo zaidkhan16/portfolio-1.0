@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { SiMongodb, SiExpress, SiReact, SiNodedotjs, SiTailwindcss, SiAmazonwebservices, SiGit } from "react-icons/si";
-import { FiArrowDown, FiDownload, FiBriefcase, FiZap, FiAward } from "react-icons/fi";
+import { FiArrowDown, FiDownload, FiBriefcase, FiZap, FiAward, FiEye } from "react-icons/fi";
 import { Link } from "react-scroll";
 
 import profile1 from "../assets/Profile1.webp";
 import profile2 from "../assets/Profile2.webp";
 import profile3 from "../assets/Profile3.webp";
+import resumePdf from "../assets/resume.pdf";
 
 import useMagnetic from "../hooks/useMagnetic";
 import { playClickSound, playPopSound } from "../utils/sound";
@@ -24,7 +25,7 @@ const floatFast = {
   transition: { duration: 4, repeat: Infinity, ease: "easeInOut" },
 };
 
-const Hero = () => {
+const Hero = ({ onOpenResume }) => {
   const magnet = useMagnetic(0.18);
   const [activePhoto, setActivePhoto] = useState(1); // 1 = Center, 0 = Left, 2 = Right
 
@@ -122,11 +123,20 @@ const Hero = () => {
                 <span className="!text-white font-black">Selected Works</span>
               </Link>
 
+              <button
+                onClick={() => {
+                  playClickSound();
+                  if (onOpenResume) onOpenResume();
+                }}
+                className="px-7 py-4 rounded-full bg-slate-900 dark:bg-slate-800 text-white font-black text-sm hover:bg-slate-800 dark:hover:bg-slate-700 hover:scale-105 active:scale-95 transition-all flex items-center gap-2 shadow-md group cursor-pointer border border-slate-700/50"
+              >
+                <FiEye className="text-cyan-400 text-base group-hover:scale-110 transition-transform" />
+                <span className="text-white font-black">View Resume</span>
+              </button>
+
               <a
-                href="/resume.pdf"
+                href={resumePdf}
                 download="Zaidkhan_Pathan_Resume.pdf"
-                target="_blank"
-                rel="noreferrer"
                 onClick={playClickSound}
                 className="px-7 py-4 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-cyan-500 text-slate-900 dark:text-white font-black text-sm backdrop-blur-2xl hover:scale-105 active:scale-95 transition-all flex items-center gap-2 shadow-md group"
               >
