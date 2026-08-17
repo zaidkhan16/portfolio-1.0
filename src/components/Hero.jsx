@@ -124,6 +124,7 @@ const Hero = () => {
 
               <a
                 href="/resume.pdf"
+                download="Zaidkhan_Pathan_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
                 onClick={playClickSound}

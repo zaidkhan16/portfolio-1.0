@@ -9,6 +9,7 @@ const COMMANDS = {
   - experience  : Show career history & roles
   - projects    : View featured live applications
   - contact     : Get email & social links
+  - resume      : Download / View PDF resume
   - clear       : Clear terminal screen
   - sudo hire   : Unlock special message`,
 
@@ -32,6 +33,12 @@ Cloud    : AWS, Git/GitHub`,
 Location : Ahmedabad, Gujarat, India
 GitHub   : https://github.com/zaidkhan16
 LinkedIn : https://www.linkedin.com/in/zaidkhan16`,
+
+  resume: `📄 Opening Zaidkhan Pathan Resume...
+Direct link: /resume.pdf`,
+
+  cv: `📄 Opening Zaidkhan Pathan Resume...
+Direct link: /resume.pdf`,
 
   "sudo hire": `🎉 Excellent choice! Let's build something awesome together.
 Send an email to pathanzaidkhan99@gmail.com to get started!`,
@@ -62,6 +69,10 @@ const InteractiveTerminal = () => {
       setHistory([]);
       setInputVal("");
       return;
+    }
+
+    if (cmd === "resume" || cmd === "cv") {
+      window.open("/resume.pdf", "_blank");
     }
 
     if (COMMANDS[cmd]) {
